@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Men Category</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+    margin: 0;
+}
+
+h2 {
+    color: #9d36b7;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.wishlist-heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 2;
+    font-size: 16px;
+}
+
+.wishlist-heart:hover {
+    transform: scale(1.1);
+    background: white;
+    box-shadow: 0 4px 15px rgba(157,54,183,0.4);
+}
+
+.wishlist-heart i {
+    color: #ccc;
+    transition: all 0.3s ease;
+}
+
+.wishlist-heart.liked i {
+    color: #ff4757 !important;
+    animation: heartPulse 0.6s ease;
+}
+
+@keyframes heartPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.p-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 8px 0;
+    color: #333;
+    line-height: 1.3;
+    height: 40px;
+    overflow: hidden;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #9d36b7;
+    margin-bottom: 8px;
+}
+
+.mrp {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.85rem;
+    margin-left: 5px;
+}
+
+.discount {
+    color: #27ae60;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: rgba(39, 174, 96, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 5px;
+}
+
+/* 🔥 MYNTRA-STYLE SIZE SELECTOR */
+.size-section {
+    margin: 10px 0 8px 0;
+}
+
+.size-label {
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.size-selector {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    max-width: 200px;
+}
+
+.size-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid #d1d5db;
+    background: white;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.size-btn:hover:not(.active):not(.disabled) {
+    border-color: #9d36b7;
+    background: #f9f5ff;
+    color: #9d36b7;
+}
+
+.size-btn.active {
+    border-color: #9d36b7;
+    background: #9d36b7;
+    color: white;
+    box-shadow: 0 2px 8px rgba(157, 54, 183, 0.3);
+}
+
+.size-btn.disabled {
+    background: #f9fafb;
+    color: #9ca3af;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+}
+
+.size-btn.disabled:hover {
+    border-color: #e5e7eb;
+    background: #f9fafb;
+    color: #9ca3af;
+}
+
+.size-info {
+    font-size: 0.7rem;
+    color: #9d36b7;
+    font-weight: 500;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background: rgba(157, 54, 183, 0.05);
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.product-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+button {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.buy-btn {
+    background: linear-gradient(135deg, #9d36b7, #a855f7);
+    color: white;
+}
+
+.buy-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #8b1ea6, #9333ea);
+    transform: translateY(-2px);
+}
+
+.buy-btn:disabled, .cart-btn:disabled {
+    background: #ccc !important;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.6;
+}
+
+.cart-btn {
+    background: #28a745;
+    color: white;
+}
+
+.cart-btn:hover:not(:disabled) {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.share-btn {
+    background: linear-gradient(135deg, #1da1f2, #0d8bd9);
+    color: white;
+    font-size: 0.8rem;
+}
+
+.share-btn:hover {
+    background: linear-gradient(135deg, #0c85d0, #0866a7);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .product-card img { height: 180px; }
+    .size-selector { justify-content: center; gap: 4px; }
+    .size-btn { min-width: 32px; height: 32px; font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .product-actions { flex-direction: column; }
+    button { margin-bottom: 4px; }
+}
+</style>
+</head>
+
+<body>
+<h2>👔 Men Collection</h2>
+
+<div class="product-grid">
+
+    <!-- ROW 1 - Product 1 -->
+    <div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm9.jpeg" alt="mens suit">
+        <p class="p-name">designer suit</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+
+    <!-- ROW 1 - Product 2 -->
+    <div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Elegant Saree', 899, 'sizeInfo2')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm10.jpeg" alt="suit">
+        <p class="p-name">Elegant suit</p>
+        <div><span class="price">₹899</span><span class="mrp">₹1999</span><span class="discount">55% OFF</span></div>
+        
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector2">
+                <button class="size-btn active" onclick="selectSize(this, 'Free', 'sizeInfo2')">Free</button>
+                <button class="size-btn disabled" title="Out of Stock">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo2')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo2')">XL</button>
+            </div>
+            <div class="size-info" id="sizeInfo2">Free selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy2" onclick="buyNow('Elegant Saree', 899, getSelectedSize('sizeInfo2'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart2" onclick="addToCart('Elegant Saree', 899, getSelectedSize('sizeInfo2'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Elegant Saree', 899)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+    <div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm11.jpeg" alt="suit">
+        <p class="p-name">plane suit</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+    <div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm4.jpeg" alt="suit">
+        <p class="p-name">set suit</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm1.jpeg" alt=set">
+        <p class="p-name">Designer Set</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm3.jpeg" alt="Kurta">
+        <p class="p-name">stylish kurta</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm5.jpeg" alt="Kurta">
+        <p class="p-name">Designer Kurta Set</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm2.jpeg" alt="Blazer">
+        <p class="p-name"> Blazer Set</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm6.jpeg" alt="casual">
+        <p class="p-name">casual set</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm7.jpeg" alt="casual">
+        <p class="p-name">casual Set</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm13.jpeg" alt="casual">
+        <p class="p-name">casual Set</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Desktop\Html\mm15.jpeg" alt="causal desiner set">
+        <p class="p-name">casual Designer Set</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Downloads\mm17.jpg" alt="T-shirt">
+        <p class="p-name">T-shirt</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Downloads\mm18.jpg" alt="T-shirt">
+        <p class="p-name">yellow t-shirt</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Downloads\mm19.jpg" alt="T-shirt">
+        <p class="p-name">Black t-shirt</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+<div class="product-card">
+        <div class="wishlist-heart" onclick="toggleWishlist(this, 'Designer Kurti Set', 499, 'sizeInfo1')">
+            <i class="far fa-heart"></i>
+        </div>
+        <img src="c:\Users\ADMIN\Downloads\ll.jpg" alt="T-shirt">
+        <p class="p-name">T-shirt</p>
+        <div><span class="price">₹499</span><span class="mrp">₹999</span><span class="discount">50% OFF</span></div>
+        
+        <!-- Myntra Style Size Selector -->
+        <div class="size-section">
+            <span class="size-label">Select Size</span>
+            <div class="size-selector" id="sizeSelector1">
+                <button class="size-btn active" onclick="selectSize(this, 'XS', 'sizeInfo1')">XS</button>
+                <button class="size-btn" onclick="selectSize(this, 'S', 'sizeInfo1')">S</button>
+                <button class="size-btn" onclick="selectSize(this, 'M', 'sizeInfo1')">M</button>
+                <button class="size-btn" onclick="selectSize(this, 'L', 'sizeInfo1')">L</button>
+                <button class="size-btn" onclick="selectSize(this, 'XL', 'sizeInfo1')">XL</button>
+                <button class="size-btn disabled" title="Out of Stock">XXL</button>
+            </div>
+            <div class="size-info" id="sizeInfo1">XS selected</div>
+        </div>
+        
+        <div class="product-actions">
+            <button class="buy-btn" id="buy1" onclick="buyNow('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled>Buy Now</button>
+            <button class="cart-btn" id="cart1" onclick="addToCart('Designer Kurti Set', 499, getSelectedSize('sizeInfo1'))" disabled><i class="fas fa-cart-plus"></i></button>
+            <button class="share-btn" onclick="shareProduct('Designer Kurti Set', 499)"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+    </div>
+
+
+
+    <!-- Copy this pattern for all 16 products with unique IDs: sizeInfo1 to sizeInfo16 -->
+    <!-- For brevity, showing first 2. Add the rest following same pattern -->
+
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<script>
+// 🔥 MYNTRA-STYLE SIZE SELECTOR + FULL FUNCTIONALITY
+
+// 1. MYNTRA SIZE SELECTOR
+function selectSize(button, size, sizeInfoId) {
+    const sizeSelector = button.closest('.size-selector');
+    
+    // Remove active from all sizes
+    sizeSelector.querySelectorAll('.size-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Activate selected size
+    button.classList.add('active');
+    
+    // Update size info
+    document.getElementById(sizeInfoId).textContent = `${size} selected`;
+    
+    // Enable buy/cart buttons
+    const card = button.closest('.product-card');
+    const buyBtn = card.querySelector('.buy-btn');
+    const cartBtn = card.querySelector('.cart-btn');
+    buyBtn.disabled = false;
+    cartBtn.disabled = false;
+    
+    showToast(`Size ${size} selected ✓`, 'success');
+}
+
+function getSelectedSize(sizeInfoId) {
+    const sizeText = document.getElementById(sizeInfoId).textContent;
+    return sizeText.replace(' selected', '');
+}
+
+// 2. SHARE FUNCTIONALITY
+function shareProduct(productName, price) {
+    const url = window.location.href;
+    const text = `🔥 ${productName} just ₹${price}! ${url}`;
+    
+    if (navigator.share) {
+        navigator.share({ title: productName, text, url });
+    } else {
+        navigator.clipboard.writeText(text);
+        showToast('Copied to clipboard! 📋', 'success');
+    }
+}
+
+// 3. WISHLIST (with size)
+function toggleWishlist(heart, name, price, sizeInfoId) {
+    const icon = heart.querySelector('i');
+    const size = getSelectedSize(sizeInfoId);
+    
+    if (icon.classList.contains('far')) {
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+        heart.classList.add('liked');
+        
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        wishlist.push({ name, price, size });
+        localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        showToast(`Added ${name} (${size}) ❤️`, 'success');
+    } else {
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+        heart.classList.remove('liked');
+        
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        wishlist = wishlist.filter(item => !(item.name === name && item.size === size));
+        localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        showToast('Removed from wishlist 💔', 'info');
+    }
+}
+
+// 4. CART (size validation)
+function addToCart(name, price, size) {
+    if (!size) {
+        showToast('Please select size first! 📏', 'error');
+        return;
+    }
+    
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const key = `${name}-${size}`;
+    let item = cart.find(i => i.key === key);
+    
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({ key, name, price, size, quantity: 1 });
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    showToast(`Added ${name} (${size}) to cart 🛒`, 'success');
+}
+
+// 5. BUY NOW (size validation)
+function buyNow(name, price, size) {
+    if (!size) {
+        showToast('Please select size first! 📏', 'error');
+        return;
+    }
+    
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    orders.push({ name, price, size, quantity: 1, status: 'Ordered', date: new Date().toLocaleString() });
+    localStorage.setItem('orders', JSON.stringify(orders));
+    showToast(`Ordered ${name} (${size})! ✅`, 'success');
+}
+
+// 6. TOAST SYSTEM
+function showToast(msg, type = 'info') {
+    const existing = document.querySelector('.toast');
+    if (existing) existing.remove();
+    
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()">×</button>`;
+    
+    toast.style.cssText = `
+        position:fixed;top:20px;right:20px;
+        background:${type=='success'?'#28a745':type=='error'?'#dc3545':'#17a2b8'};
+        color:white;padding:15px 20px;border-radius:8px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:10000;
+        max-width:350px;display:flex;justify-content:space-between;
+        align-items:center;animation:slideIn 0.3s ease;font-family:Arial;
+    `;
+    
+    toast.querySelector('button').style.cssText = `
+        background:none;border:none;color:white;font-size:20px;
+        cursor:pointer;margin-left:15px;padding:0;width:25px;height:25px;
+        display:flex;align-items:center;justify-content:center;
+    `;
+    
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+}
+
+// 7. INIT
+const style = document.createElement('style');
+style.textContent = `@keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}`;
+document.head.appendChild(style);
+
+window.addEventListener('load', () => {
+    // Disable all buttons initially
+    document.querySelectorAll('.buy-btn, .cart-btn').forEach(btn => btn.disabled = true);
+});
+</script>
+
+</body>
+</html>

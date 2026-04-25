@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Settings - ClothFusion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.settings-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.header-section {
+    background: linear-gradient(135deg, #9d36b7, #a855f7);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.header-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.header-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.header-subtitle {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.settings-list {
+    padding: 30px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid #f1f5f9;
+    transition: all 0.3s ease;
+}
+
+.setting-item:hover {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding-left: 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+.setting-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.setting-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #9d36b7, #a855f7);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.setting-info h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1e2937;
+    margin-bottom: 2px;
+}
+
+.setting-info p {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 55px;
+    height: 30px;
+    background: #e2e8f0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle-switch.active {
+    background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.toggle-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.toggle-switch.active .toggle-knob {
+    transform: translateX(25px);
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.input-field {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #fafbfc;
+    font-family: inherit;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #9d36b7;
+    box-shadow: 0 0 0 4px rgba(157,54,183,0.1);
+    background: white;
+    transform: translateY(-1px);
+}
+
+.save-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #9d36b7, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.save-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(157,54,183,0.4);
+}
+
+.save-btn:active {
+    transform: translateY(-1px);
+}
+
+.status-message {
+    padding: 15px 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    display: none;
+}
+
+.success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    border: 1px solid #86efac;
+}
+
+.logout-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #f1f5f9;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(239,68,68,0.4);
+}
+
+@media (max-width: 480px) {
+    .settings-container {
+        margin: 10px;
+        border-radius: 20px;
+    }
+    
+    .settings-list {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="settings-container">
+    <!-- Header -->
+    <div class="header-section">
+        <div class="header-icon">
+            <i class="fas fa-cog"></i>
+        </div>
+        <div class="header-title">Account Settings</div>
+        <div class="header-subtitle">Personalize your ClothFusion experience</div>
+    </div>
+
+    <!-- Settings List -->
+    <div class="settings-list">
+        
+        <!-- Username -->
+        <div class="input-group">
+            <label><i class="fas fa-user"></i> Display Name</label>
+            <input type="text" class="input-field" id="username" placeholder="Enter your display name">
+        </div>
+
+        <!-- Dark Mode -->
+        <div class="setting-item">
+            <div class="setting-left">
+                <div class="setting-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="setting-info">
+                    <h3>Dark Mode</h3>
+                    <p>Enable dark theme for comfortable viewing</p>
+                </div>
+            </div>
+            <div class="toggle-switch" id="darkToggle" onclick="toggleDarkMode()">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="setting-item">
+            <div class="setting-left">
+                <div class="setting-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="setting-info">
+                    <h3>Push Notifications</h3>
+                    <p>Receive order updates & deals</p>
+                </div>
+            </div>
+            <div class="toggle-switch" id="notificationToggle" onclick="toggleNotifications()">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+
+        <!-- Language -->
+        <div class="setting-item">
+            <div class="setting-left">
+                <div class="setting-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="setting-info">
+                    <h3>Language</h3>
+                    <p>English</p>
+                </div>
+            </div>
+            <select class="input-field" style="width: 150px; padding: 12px;">
+                <option>English</option>
+                <option>Hindi</option>
+            </select>
+        </div>
+
+        <button class="save-btn" onclick="saveSettings()">
+            <i class="fas fa-save"></i> Save Settings
+        </button>
+
+        <div id="statusMsg" class="status-message"></div>
+    </div>
+
+    <!-- Logout -->
+    <div class="logout-section">
+        <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+</div>
+
+<script>
+let settings = JSON.parse(localStorage.getItem("settings")) || {
+    username: "",
+    darkMode: false,
+    notifications: true
+};
+
+// Load settings on page load
+window.addEventListener('load', function() {
+    loadSettings();
+});
+
+function loadSettings() {
+    document.getElementById("username").value = settings.username;
+    
+    if (settings.darkMode) {
+        document.getElementById("darkToggle").classList.add("active");
+        document.body.style.background = "#1e1b4b";
+        document.querySelector(".settings-container").style.background = "rgba(30,27,75,0.95)";
+        document.querySelector(".settings-container").style.color = "#e2e8f0";
+    }
+    
+    if (settings.notifications) {
+        document.getElementById("notificationToggle").classList.add("active");
+    }
+}
+
+function toggleDarkMode() {
+    const toggle = document.getElementById("darkToggle");
+    toggle.classList.toggle("active");
+    settings.darkMode = toggle.classList.contains("active");
+    
+    if (settings.darkMode) {
+        document.body.style.background = "#1e1b4b";
+        document.querySelector(".settings-container").style.background = "rgba(30,27,75,0.95)";
+        document.querySelector(".settings-container").style.color = "#e2e8f0";
+    } else {
+        document.body.style.background = "linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)";
+        document.querySelector(".settings-container").style.background = "rgba(255,255,255,0.95)";
+        document.querySelector(".settings-container").style.color = "#1e293b";
+    }
+}
+
+function toggleNotifications() {
+    const toggle = document.getElementById("notificationToggle");
+    toggle.classList.toggle("active");
+    settings.notifications = toggle.classList.contains("active");
+}
+
+function saveSettings() {
+    settings.username = document.getElementById("username").value.trim();
+    
+    localStorage.setItem("settings", JSON.stringify(settings));
+    
+    const status = document.getElementById("statusMsg");
+    status.textContent = "✅ Settings saved successfully!";
+    status.className = "status-message success";
+    status.style.display = "block";
+    
+    setTimeout(() => {
+        status.style.display = "none";
+    }, 3000);
+    
+    // Update header on main page
+    if (settings.username) {
+        document.title = settings.username + " - Settings";
+    }
+}
+
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.clear();
+        window.location.href = "login.html"; // Change to your login page
+    }
+}
+
+// Save settings when page unloads
+window.addEventListener('beforeunload', function() {
+    saveSettings();
+});
+</script>
+
+</body>
+</html>

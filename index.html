@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClothFusion | Mini mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+
+        :root {
+            --brand-plum: #9d36b7;
+            --brand-purple: #e4bc75;
+            --brand-cream: #F3EFE0;
+            --meesho-pink: #f33bc5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #f7f7f7; padding-bottom: 70px; overflow-x: hidden; }
+
+        /* --- HEADER & USER INFO --- */
+        header {
+            background-color: var(--brand-plum);
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: sticky; top: 0; z-index: 1000;
+
+        }
+        .profile-trigger { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .profile-trigger img { width: 35px; height: 35px; border-radius: 50%; border: 2px solid white; object-fit: cover; }
+        .user-name-tag { font-size: 0.9rem; font-weight: 500; }
+         /* --- SEARCH BAR (WITH CAMERA/MIKE) --- */
+        .search-area { background-color: var(--brand-plum); padding: 5px 15px 15px; }
+        .search-input-wrapper {
+            background: white; border-radius: 10px; display: flex; align-items: center; padding: 15px 20px;
+        }
+        .search-input-wrapper input { border: none; outline: none; flex: 1; font-size: 0.9rem; margin-left: 10px; }
+        .search-icons { display: flex; gap: 15px; color: var(--brand-purple); font-size: 1.1rem; }
+        .sidebar {
+            position: fixed; top: 0; left: -100%; width: 80%; max-width: 300px; height: 100%;
+            background: white; z-index: 2000; transition: 0.3s ease-in-out;
+        }
+        .sidebar.active { left: 0; }
+        .sidebar-header { background: var(--brand-plum); color: white; padding: 40px 20px; text-align: center; }
+        .sidebar-item { 
+            padding: 15px 20px; display: flex; align-items: center; gap: 15px; 
+            border-bottom: 1px solid #f0f0f0; color: #333; text-decoration: none;
+        }
+        .sidebar-item i { color: var(--brand-purple); width: 25px; }
+
+        /* --- AD VIDEO --- */
+        .ad-banner { width: 100%; height: 200px; background: #000; margin-bottom: 10px; }
+        .ad-banner video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- CATEGORIES --- */
+        .cat-scroll { 
+            display: flex; gap: 15px; padding: 15px; background: white; 
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .cat-card { text-align: center; min-width: 75px; }
+        .cat-img-box { 
+            width: 65px; height: 65px; border-radius: 50%; background: var(--brand-cream);
+            margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;
+            border: 1px solid #eee; color: var(--brand-plum); font-size: 1.5rem;
+        }
+        .cat-card p { font-size: 0.75rem; font-weight: 800; color: #b947db; }
+        .cat-scroll {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    background: white;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+        }
+ 
+body {
+    margin: 0;
+    padding: 0;
+}
+.cat-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-card {
+    text-align: center;
+    min-width: 80px;
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition: transform 0.3s ease;
+}
+
+.cat-card:active {
+    transform: scale(0.9);
+}
+
+.cat-img-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 8px;
+    border: 2px solid #eee;
+}
+
+.cat-img-box img {
+    width: 150%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-card p {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #d140e1;
+}
+button {
+    width: 100%;
+    padding: 8px;
+    background: #9d36b7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+.product-card img {
+    height: 150px;
+}
+.card img {
+      width: 100%;
+      height: 150px;
+    }
+
+    .btn {
+      background: purple;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+.cart-item p {
+    margin: 5px 0;
+}
+.products-container {
+    width: 100%;
+    padding: 10px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 3 per row */
+    gap: 12px;
+    width: 100%;
+}
+
+.product-card {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+    #cart a:hover {
+      position: fixed;
+      right: 0;
+      top: 60px;
+      background: white;
+      width: 200px;
+      height: 100%;
+      padding: 10px;
+      border-left: 2px solid #ccc;
+    }
+     button:hover {
+    background-color: #bf47fb;
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+    .header-icons a {
+    color: white;
+    margin-left: 15px;
+    font-size: 1.2rem;
+}
+input:focus {
+       border:2px solid #e444ef;
+       color: #333;
+       box-shadow: 0 0 8px rgba(221, 75, 235, 0.5);
+       background-color: #fff;
+       }
+       input{
+        color: #333;
+       }
+       .search-area {
+    padding: 10px;
+    background: #9d36b7;
+}
+.search-box {
+    width: 200%;
+    height: 50px;           /* 🔥 increase height */
+    background: rgb(237, 230, 237);
+    border-radius: 15px;
+    display: flex;
+    align-items:center;
+    padding: 0 15px;        /* 🔥 more space inside */
+    gap: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    font-size: 20px;        /* 🔥 bigger text */
+}
+
+.search-box i {
+    font-size: 20px;        /* 🔥 bigger icons */
+}
+.search-box i {
+    color: #888;
+    cursor: pointer;
+}
+.header-icons a {
+    color: white;
+    margin-left: 15px;
+    font-size: 1.2rem;
+}
+.slider{
+width:100%;
+height:200px;
+overflow:hidden;
+position:relative;
+background:#fff;
+}
+
+.slides{
+display:none;
+}
+
+.slides img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.fade{
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0.4;}
+to{opacity:1;}
+}
+
+
+/* 🔥 PERFECT SLIDER CSS - REPLACE ALL OLD SLIDER CSS */
+.slider-wrapper {
+    width: 100%;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slide img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+}
+
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    background: rgba(0,0,0,0.6);
+    padding: 25px 30px;
+    border-radius: 20px;
+    max-width: 80%;
+}
+
+.slide-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.slide-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.slide-btn {
+    background: linear-gradient(45deg, var(--brand-plum), #bf47fb);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(157, 54, 183, 0.4);
+}
+
+.slide-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(157, 54, 183, 0.6);
+}
+
+/* Dots */
+.slider-dots {
+    text-align: center;
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active, .dot:hover {
+    background-color: white;
+    transform: scale(1.2);
+}
+        /* --- PRODUCT GRID --- */
+        .products-container { padding: 10px; }
+        .grid-title { padding: 10px; font-size: 1.1rem; color: var(--brand-plum); font-weight: bold; }
+        
+        .product-card { background: white; border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        .wishlist-heart { 
+            position: absolute; top: 10px; right: 10px; background: white; 
+            width: 30px; height: 30px; border-radius: 50%; display: flex; 
+            align-items: center; justify-content: center; color: #ccc; cursor: pointer;
+           
+        }
+        .product-details { padding: 10px; }
+        .p-name { font-size: 0.85rem; color: #666; margin-bottom: 5px; height: 34px; overflow: hidden; line-height: 1.2; }
+        .p-price-row { display: flex; align-items: center; gap: 8px; }
+        .p-price { font-size: 1.1rem; font-weight: bold; color: #222; }
+        .p-mrp { text-decoration: line-through; color: #999; font-size: 0.8rem; }
+        .p-off { color: #27ae60; font-size: 0.8rem; font-weight: bold; }
+
+        /* --- BOTTOM NAV --- */
+        .bottom-bar {
+            position: fixed; bottom: 0; width: 100%; background: white;
+            display: flex; justify-content: space-around; padding: 10px 0;
+            border-top: 1px solid #eee; z-index: 1000;
+        }
+        .nav-link { text-align: center; text-decoration: none; color: #888; font-size: 0.7rem; }
+        .nav-link i { font-size: 1.3rem; display: block; margin-bottom: 3px; }
+        .nav-link.active { color: var(--brand-plum); }
+
+        .overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.5); display: none; z-index: 1500; 
+        }
+        .overlay.active { display: block; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        /* Product Card with Wishlist Heart */
+        .product-card { 
+            background: white; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            position: relative; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-card img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+        }
+        .wishlist-heart { 
+            position: absolute; 
+            top: 10px; 
+            right: 10px; 
+            background: white; 
+            width: 35px; 
+            height: 35px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #ccc; 
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .wishlist-heart:hover {
+            color: #ff4757;
+            transform: scale(1.1);
+        }
+
+        .wishlist-heart.liked {
+            color: #ff4757;
+        }
+
+        .product-details { 
+            padding: 12px; 
+        }
+
+        .p-name { 
+            font-size: 0.85rem; 
+            color: #333; 
+            margin-bottom: 8px; 
+            height: 40px; 
+            overflow: hidden; 
+            line-height: 1.3; 
+            font-weight: 500;
+        }
+
+        .p-price-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            margin-bottom: 10px;
+        }
+
+        .p-price { 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            color: var(--brand-plum); 
+        }
+
+        .p-mrp { 
+            text-decoration: line-through; 
+            color: #999; 
+            font-size: 0.85rem; 
+        }
+
+        .p-off { 
+            color: #27ae60; 
+            font-size: 0.8rem; 
+            font-weight: bold; 
+            background: rgba(39, 174, 96, 0.1);
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        /* Button Styles */
+        .product-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-buy {
+            flex: 2;
+            background: linear-gradient(45deg, var(--brand-plum), #bf47fb);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cart {
+            flex: 1;
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-buy:hover, .btn-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Row separator */
+        .row-separator {
+            height: 20px;
+            background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 50%, #f8f9fa 100%);
+            margin: 20px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+        }
+        .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-link {
+    text-align: center;
+    text-decoration: none;
+    color: #888;
+    font-size: 0.7rem;
+    flex: 1;
+    padding: 5px;
+}
+
+.nav-link i {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.nav-link span {
+    display: block;
+    font-size: 0.65rem;
+}
+
+.nav-link.active {
+    color: var(--brand-plum);
+}
+    </style>
+</head>
+<body>
+      
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>User Settings</h3>
+            <p>Clothing Fusion Gold member</p>
+        </div>
+        <div class="sidebar-list">
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\bank.html" class="sidebar-item">
+        <i class="fa fa-university"></i> Bank Details
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\wishlist.html" class="sidebar-item">
+        <i class="fa fa-heart"></i> My Wishlist
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\orders.html" class="sidebar-item">
+        <i class="fa fa-box"></i> My Orders
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\helpsupport.html" class="sidebar-item">
+        <i class="fa fa-headset"></i> Help & Support
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\settings.html" class="sidebar-item">
+        <i class="fa fa-cog"></i> Settings
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\logout.html" class="sidebar-item" onclick="logout()">
+        <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+    </div>
+
+    <header>
+        <div class="profile-trigger" onclick="toggleSidebar()">
+            <img src="c:\Users\ADMIN\Desktop\Html\logo.jpg.jpeg" alt="ClothFusion">
+            <span class="user-name-tag" id="userName"><b>Hello, User</b></span>
+        </div>
+        <div class="search-area">
+    <div class="search-box">
+        <i class="fa fa-search"></i>
+
+        <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+
+        <!-- MIC -->
+        <i class="fa fa-microphone" onclick="startVoiceSearch()"></i>
+
+        <!-- CAMERA -->
+        <i class="fa fa-camera" onclick="openCamera()"></i>
+    </div>
+</div>
+        <div class="header-icons">
+         <a href="c:\Users\ADMIN\Desktop\New folder\Project\wishlist.html">
+    <i class="fa fa-heart"></i>
+</a>
+<a href="c:\Users\ADMIN\Desktop\New folder\Project\cart.html">
+    <i class="fa fa-shopping-cart"></i>
+</a>
+    </header>
+    <!-- 🔥 PERFECT WORKING SLIDER -->
+<div class="slider-wrapper">
+    <div class="slider">
+        <div class="slides">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=200&fit=crop&crop=center" alt="Slide 1">
+                <div class="slide-content">
+                    <h2>Shop Big, Save Bigger!</h2>
+                    <p>Trending deals on fashion & more</p>
+                    <button class="slide-btn">Shop Now</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1200&h=200&fit=crop&crop=center" alt="Slide 2">
+                <div class="slide-content">
+                    <h2>Latest Fashion Sale</h2>
+                    <p>Up to 70% Off on Top Brands</p>
+                    <button class="slide-btn">Explore Now</button>
+                </div>
+            </div>
+        </div>
+        <!-- Navigation dots -->
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </div>
+</div>
+
+    
+    <div class="cat-scroll" id="categories">
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\women.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\womens.jpg">
+        </div>
+        <p>Womens</p>
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\men.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\men.jpg">
+        </div>
+        <p>Mens</p>
+    </a>
+
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\kids.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\kids.png">
+        </div>
+        <p>Kids</p>
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\electronic.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\ele.jpg">
+        </div>
+        <p>Electronics</p>
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\beauty.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\makeup.jpg">
+        </div>
+        <p>Beauty</p>
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\Groceries.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\boo.jpg">
+        </div>
+        <p>Groceries</p>
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\heel.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\hee.jpg">
+        </div>
+        <p>Heels</p>
+    </a>
+
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\shoes.html" class="cat-card">
+        <div class="cat-img-box">
+            <img src="c:\Users\ADMIN\Desktop\New folder\Project\sho.jpg">
+        </div>
+        <p>Shoes</p>
+    </a>
+
+</div>
+</div>
+ <!DOCTYPE html>
+
+<html>
+<head>
+<title>Women Category</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+    margin: 0;
+}
+
+h2 {
+    color: #9d36b7;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 3 Column Grid for Myntra Style */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Enhanced Card Design */
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.p-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 8px 0;
+    color: #333;
+    line-height: 1.3;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #9d36b7;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #9d36b7, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #8b1ea6, #9333ea);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .product-card img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClothFusion | Women Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --brand-plum: #9d36b7;
+            --brand-purple: #e4bc75;
+            --brand-cream: #F3EFE0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f7f7f7; padding-bottom: 80px; overflow-x: hidden; }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--brand-plum), #a855f7);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 20px rgba(157, 54, 183, 0.3);
+        }
+
+        .profile-trigger { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .profile-trigger img { width: 40px; height: 40px; border-radius: 50%; border: 3px solid white; object-fit: cover; }
+        .user-name-tag { font-size: 1rem; font-weight: 600; }
+
+        /* Search */
+        .search-area { background: rgba(255,255,255,0.1); padding: 10px 20px; backdrop-filter: blur(10px); }
+        .search-box {
+            background: white; border-radius: 25px; display: flex; align-items: center; 
+            padding: 12px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .search-box input { border: none; outline: none; flex: 1; font-size: 16px; margin-left: 12px; }
+        .search-box i { font-size: 18px; color: var(--brand-plum); cursor: pointer; padding: 5px; border-radius: 50%; transition: 0.3s; }
+        .search-box i:hover { background: var(--brand-cream); }
+
+        /* Sidebar */
+        .sidebar { position: fixed; top: 0; left: -100%; width: 80%; max-width: 320px; height: 100%; background: white; z-index: 2000; transition: 0.3s; box-shadow: 4px 0 20px rgba(0,0,0,0.1); }
+        .sidebar.active { left: 0; }
+        .sidebar-header { background: linear-gradient(135deg, var(--brand-plum), #a855f7); color: white; padding: 50px 25px 30px; text-align: center; }
+        .sidebar-item { padding: 20px 25px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #f0f0f0; color: #333; text-decoration: none; transition: 0.3s; }
+        .sidebar-item:hover { background: var(--brand-cream); }
+        .sidebar-item i { color: var(--brand-plum); width: 25px; font-size: 1.2rem; }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; z-index: 1500; }
+        .overlay.active { display: block; }
+
+        /* Page Title */
+        .page-title {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--brand-plum);
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* 🔥 4 PRODUCTS PER ROW - MYNTRA STYLE */
+        .products-container { padding: 20px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 🔥 4 products per row */
+            gap: 16px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 🔥 ENHANCED PRODUCT CARDS */
+        .product-card { 
+            background: white; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-card img { 
+            width: 100%; 
+            height: 400px; 
+            object-fit: cover; 
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 🔥 WISHLIST HEART */
+        .wishlist-heart { 
+            position: absolute; 
+            top: 12px; 
+            right: 12px; 
+            background: white; 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .wishlist-heart:hover {
+            transform: scale(1.15);
+            background: #ffebee;
+        }
+
+        .wishlist-heart.liked {
+            color: #ff4757 !important;
+            background: #ffebee;
+        }
+
+        .wishlist-heart i {
+            color: #999;
+        }
+
+        /* Product Details */
+        .product-details { 
+            padding: 18px; 
+        }
+
+        .p-name { 
+            font-size: 0.95rem; 
+            color: #333; 
+            margin-bottom: 10px; 
+            height: 42px; 
+            overflow: hidden; 
+            line-height: 1.35; 
+            font-weight: 600;
+        }
+
+        .p-price-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            margin-bottom: 12px;
+        }
+
+        .p-price { 
+            font-size: 1.3rem; 
+            font-weight: 800; 
+            color: var(--brand-plum); 
+        }
+
+        .p-mrp { 
+            text-decoration: line-through; 
+            color: #999; 
+            font-size: 0.9rem; 
+        }
+
+        .p-off { 
+            color: #27ae60; 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            background: rgba(39, 174, 96, 0.15);
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        /* 🔥 PRODUCT BUTTONS */
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-buy {
+            flex: 2;
+            background: linear-gradient(135deg, var(--brand-plum), #a855f7);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cart {
+            flex: 1;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 10px 8px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .btn-buy:hover, .btn-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Bottom Navigation */
+        .bottom-bar {
+            position: fixed; bottom: 0; width: 100%; background: white;
+            display: flex; justify-content: space-around; padding: 12px 0;
+            border-top: 1px solid #eee; z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-link { 
+            text-align: center; 
+            text-decoration: none; 
+            color: #888; 
+            font-size: 0.7rem; 
+            flex: 1; 
+            padding: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-link i { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+        .nav-link.active, .nav-link:hover { color: var(--brand-plum); }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .product-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .product-card img { height: 200px; }
+        }
+        
+        @media (max-width: 480px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .products-container { padding: 15px; }
+        }
+        /* 🔥 CAMERA MODAL STYLES */
+.camera-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0,0,0,0.95) !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+}
+
+.camera-container {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.camera-header {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #9d36b7, #a855f7);
+    color: white;
+    font-weight: 600;
+}
+
+.close-camera {
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.close-camera:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+#cameraVideo {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+.camera-controls {
+    padding: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    background: #f8f9fa;
+}
+
+.capture-btn, .switch-camera-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.capture-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white;
+    min-width: 120px;
+    justify-content: center;
+}
+
+.capture-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255,107,107,0.4);
+}
+
+.switch-camera-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.switch-camera-btn:hover {
+    background: #5a6268;
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .camera-container {
+        width: 95%;
+        border-radius: 15px;
+    }
+    
+    #cameraVideo {
+        height: 250px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>👑 Gold Member</h3>
+            <p id="sidebarUserName">Welcome Back!</p>
+        </div>
+        <div class="sidebar-list">
+            <a href="#" class="sidebar-item"><i class="fa fa-university"></i> Bank Details</a>
+            <a href="#" class="sidebar-item"><i class="fa fa-heart"></i> My Wishlist</a>
+            <a href="#" class="sidebar-item"><i class="fa fa-box"></i> My Orders</a>
+            <a href="#" class="sidebar-item"><i class="fa fa-headset"></i> Help & Support</a>
+            <a href="#" class="sidebar-item"><i class="fa fa-cog"></i> Settings</a>
+            <a href="#" class="sidebar-item" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+ <div class="products-container">
+        <div class="product-grid" id="productGrid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Red Floral Kurti Set')">
+                    <i class="far fa-heart"></i>
+                </div>
+                <img src="c:\Users\ADMIN\Desktop\Html\cc1.jpeg" alt="Kurti">
+                <div class="product-details">
+                    <div class="p-name">Floral Kurti Set</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹599</div>
+                        <div class="p-mrp">₹1499</div>
+                        <div class="p-off">60% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Red Floral Kurti Set', 599)">Buy Now</button>
+                        <button class="btn-cart" onclick="addToCart('Red Floral Kurti Set', 599)">
+                            <i class="fa fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+             <!-- Product 2 -->
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')">
+                    <i class="far fa-heart"></i>
+                </div>
+                <img src="c:\Users\ADMIN\Desktop\Html\cc3.jpeg" alt="kurti">
+                <div class="product-details">
+                    <div class="p-name">Elegant dress</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div>
+                        <div class="p-mrp">₹2999</div>
+                        <div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">Buy Now</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)">
+                            <i class="fa fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+             <!-- Product 3 -->
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Black Anarkali Suit')">
+                    <i class="far fa-heart"></i>
+                </div>
+                <img src="c:\Users\ADMIN\Desktop\Html\cc4.jpeg" alt="Anarkali">
+                <div class="product-details">
+                    <div class="p-name">kurti set</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹1299</div>
+                        <div class="p-mrp">₹3999</div>
+                        <div class="p-off">68% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Black Anarkali Suit', 1299)">Buy Now</button>
+                        <button class="btn-cart" onclick="addToCart('Black Anarkali Suit', 1299)">
+                            <i class="fa fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Pink Lehenga Choli')">
+                    <i class="far fa-heart"></i>
+                </div>
+                <img src="c:\Users\ADMIN\Desktop\Html\cc8.jpeg" alt="dress">
+                <div class="product-details">
+                    <div class="p-name">Ethinic wear</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹1999</div>
+                        <div class="p-mrp">₹5999</div>
+                        <div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Pink Lehenga Choli', 1999)">Buy Now</button>
+                        <button class="btn-cart" onclick="addToCart('Pink Lehenga Choli', 1999)">
+                            <i class="fa fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\mm9.jpeg" alt="suit">
+                <div class="product-details">
+                    <div class="p-name">Designer suit</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\mm10.jpeg" alt="suit">
+                <div class="product-details">
+                    <div class="p-name">Fashionable suit</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+         <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\mm11.jpeg" alt="Suit">
+                <div class="product-details">
+                    <div class="p-name">tahvo</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\mm3.jpeg" alt="suit">
+                <div class="product-details">
+                    <div class="p-name">Rare rabbit</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\KD1.jpeg" alt="kid">
+                <div class="product-details">
+                    <div class="p-name">Traditional wear</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\KD2.jpeg" alt="kids">
+                <div class="product-details">
+                    <div class="p-name">ethinic wear</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\KD3.jpeg" alt="Suit">
+                <div class="product-details">
+                    <div class="p-name">Fashionable white</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Desktop\Html\KD4.jpeg" alt="GOWN">
+                <div class="product-details">
+                    <div class="p-name">Gown dress</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Downloads\E1.jpg" alt="boy">
+                <div class="product-details">
+                    <div class="p-name">Ethinic wear</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Downloads\E2.jpg" alt="kurti">
+                <div class="product-details">
+                    <div class="p-name">Designer kurta </div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Downloads\E3.jpg" alt="kurta">
+                <div class="product-details">
+                    <div class="p-name">stylish kurta</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="wishlist-heart" onclick="toggleWishlist(this, 'Blue Silk Saree')"><i class="far fa-heart"></i></div>
+                <img class="product-image" src="c:\Users\ADMIN\Downloads\E4.jpg" alt="kurta">
+                <div class="product-details">
+                    <div class="p-name">Trendy kurta</div>
+                    <div class="p-price-row">
+                        <div class="p-price">₹999</div><div class="p-mrp">₹2999</div><div class="p-off">67% OFF</div>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-buy" onclick="buyNow('Blue Silk Saree', 999)">BUY NOW</button>
+                        <button class="btn-cart" onclick="addToCart('Blue Silk Saree', 999)"><i class="fa fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+<!-- ✅ FIXED BOTTOM NAV - Exactly 5 items -->
+<nav class="bottom-bar">
+    <a href="#" class="nav-link active">
+        <i class="fa fa-home"></i><span>Home</span>
+    </a>
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\categories.html" class="nav-link">
+        <i class="fa fa-th-large"></i><span>Categories</span>
+    </a>
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\orders.html" class="nav-link">
+        <i class="fa fa-shopping-bag"></i><span>Orders</span>
+    </a>
+    <a href="#" class="nav-link" onclick="toggleSidebar()">
+        <i class="fa fa-user"></i><span>Account</span>
+    </a>
+    <a href="c:\Users\ADMIN\Desktop\New folder\Project\cart.html" class="nav-link">
+        <i class="fa fa-shopping-cart"></i><span>Cart</span>
+    </a>
+</nav>
+    <nav class="bottom-bar">
+        <a href="#" class="nav-link active"><i class="fa fa-home"></i>Home</a>
+        <a href="c:\Users\ADMIN\Desktop\New folder\Project\categories.html" class="nav-link"><i class="fa fa-th-large"></i>Categories</a>
+        <a href="c:\Users\ADMIN\Desktop\New folder\Project\orders.html" class="nav-link"><i class="fa fa-shopping-bag"></i>Orders</a>
+        <a href="#" class="nav-link" onclick="toggleSidebar()"><i class="fa fa-user"></i>Account</a>
+        <a href="c:\Users\ADMIN\Desktop\New folder\Project\cart.html">
+    <i class="fa fa-shopping-cart"></i>
+</a>
+    </nav>
+    <script>
+// 🔥 PERFECTLY WORKING WISHLIST & CART FUNCTIONS
+
+// Toggle Wishlist - FIXED VERSION
+function toggleWishlist(heartElement, productName) {
+    const icon = heartElement.querySelector('i');
+    
+    // Check if already liked
+    const isLiked = icon.classList.contains('fas');
+    
+    if (isLiked) {
+        // Remove from wishlist
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+        heartElement.classList.remove('liked');
+        heartElement.style.color = '#ccc';
+        
+        // Remove from localStorage
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        wishlist = wishlist.filter(item => item.name !== productName);
+        localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        
+        showToast(`${productName} removed from wishlist 💔`, 'info');
+    } else {
+        // Add to wishlist
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+        heartElement.classList.add('liked');
+        heartElement.style.color = '#ff4757';
+        
+        // Add to localStorage
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        wishlist.push({ 
+            name: productName, 
+            date: new Date().toLocaleString(),
+            liked: true 
+        });
+        localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        
+        showToast(`${productName} added to wishlist ❤️`, 'success');
+    }
+}
+
+// Add to Cart - FIXED
+function addToCart(productName, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let existingItem = cart.find(item => item.name === productName);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+        showToast(`Added another ${productName}!\nQty: ${existingItem.quantity} 🛒`, 'success');
+    } else {
+        cart.push({ 
+            name: productName, 
+            price: price, 
+            quantity: 1,
+            date: new Date().toLocaleString()
+        });
+        showToast(`${productName} added to cart! 🛒`, 'success');
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+}
+
+// Buy Now - FIXED
+function buyNow(productName, price) {
+    // Add to orders
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    const orderId = 'ORD' + Date.now();
+    
+    const order = {
+        id: orderId,
+        name: productName,
+        price: price,
+        quantity: 1,
+        status: 'Ordered',
+        date: new Date().toLocaleString()
+    };
+    
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    
+    showToast(`✅ ${productName} ordered successfully!\nOrder ID: ${orderId}\nAmount: ₹${price}`, 'success');
+    
+    // Also add to cart
+    addToCart(productName, price);
+}
+
+// Toast Notification - BEAUTIFUL
+function showToast(message, type = 'info') {
+    // Remove existing toasts
+    const existing = document.querySelector('.toast');
+    if (existing) existing.remove();
+    
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+            ${type === 'success' ? '✅' : type === 'info' ? 'ℹ️' : '⚠️'}
+            <span>${message}</span>
+        </div>
+    `;
+    
+    // Toast Styles
+    Object.assign(toast.style, {
+        position: 'fixed',
+        top: '20px',
+        right: '20px',
+        background: type === 'success' ? '#28a745' : type === 'info' ? '#17a2b8' : '#ffc107',
+        color: 'white',
+        padding: '15px 20px',
+        borderRadius: '10px',
+        boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+        zIndex: '9999',
+        maxWidth: '350px',
+        fontSize: '14px',
+        fontWeight: '500',
+        transform: 'translateX(400px)',
+        transition: 'transform 0.3s ease',
+        cursor: 'pointer'
+    });
+    
+    document.body.appendChild(toast);
+    
+    // Slide in animation
+    setTimeout(() => toast.style.transform = 'translateX(0)', 100);
+    
+    // Auto remove after 4 seconds
+    setTimeout(() => {
+        toast.style.transform = 'translateX(400px)';
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+    
+    // Click to remove
+    toast.onclick = () => {
+        toast.style.transform = 'translateX(400px)';
+        setTimeout(() => toast.remove(), 300);
+    };
+}
+
+// Update Cart Count
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    
+    // Update cart badge if exists
+    const cartIcons = document.querySelectorAll('.fa-shopping-cart');
+    cartIcons.forEach(icon => {
+        icon.title = `${totalItems} items`;
+    });
+}
+
+// Sidebar Toggle
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+}
+
+// Search Function
+function searchProducts() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const products = document.querySelectorAll('.product-card');
+    
+    let visibleCount = 0;
+    products.forEach(product => {
+        const name = product.querySelector('.p-name').innerText.toLowerCase();
+        if (name.includes(input) || input === '') {
+            product.style.display = 'block';
+            visibleCount++;
+        } else {
+            product.style.display = 'none';
+        }
+    });
+}
+
+// Voice Search
+function startVoiceSearch() {
+    if (!('webkitSpeechRecognition' in window)) {
+        showToast('Voice search not supported', 'info');
+        return;
+    }
+    
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = 'en-IN';
+    
+    recognition.onresult = (event) => {
+        const voiceText = event.results[0][0].transcript;
+        document.getElementById('searchInput').value = voiceText;
+        searchProducts();
+        showToast(`Searching: "${voiceText}" 🔍`);
+    };
+    
+    recognition.onerror = () => showToast('Voice search failed');
+    recognition.start();
+}
+
+// Load user data on page load
+window.onload = function() {
+    // Load user name
+    const settings = JSON.parse(localStorage.getItem('settings'));
+    if (settings && settings.username) {
+        document.getElementById('userName').innerText = `Hello, ${settings.username}`;
+        const sidebarUserName = document.getElementById('sidebarUserName');
+        if (sidebarUserName) sidebarUserName.innerText = settings.username;
+    }
+    
+    updateCartCount();
+    
+    // Load wishlist state for all hearts
+    loadWishlistState();
+};
+
+// Load wishlist state for all products
+function loadWishlistState() {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+    const hearts = document.querySelectorAll('.wishlist-heart');
+    
+    hearts.forEach(heart => {
+        const productName = heart.getAttribute('data-product') || 
+                           heart.parentElement.querySelector('.p-name')?.innerText;
+        
+        if (productName && wishlist.some(item => item.name === productName)) {
+            heart.classList.add('liked');
+            const icon = heart.querySelector('i');
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            heart.style.color = '#ff4757';
+        }
+    });
+}
+
+// Logout
+function logout() {
+    if (confirm('Logout?')) {
+        localStorage.clear();
+        showToast('Logged out successfully 👋');
+        setTimeout(() => window.location.href = 'loginpage.html', 500);
+    }
+}
+
+// PERFECT SLIDER
+let slideIndex = 0;
+function showSlides() {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add('active');
+    dots[slideIndex].classList.add('active');
+    
+    setTimeout(showSlides, 5000);
+}
+
+function currentSlide(n) {
+    slideIndex = n - 1;
+    showSlides();
+}
+
+// Start slider
+if (document.querySelector('.slide')) {
+    showSlides();
+}
+// 🔥 CAMERA FUNCTION - PERFECTLY WORKING
+function openCamera() {
+    // Check if camera is supported
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Camera not supported in this browser ❌', 'info');
+        return;
+    }
+
+    // Request camera permission
+    navigator.mediaDevices.getUserMedia({ 
+        video: { 
+            facingMode: 'environment', // Use back camera on mobile
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+        } 
+    })
+    .then((stream) => {
+        // Create camera modal
+        createCameraModal(stream);
+        showToast('📷 Camera opened! Tap to capture image', 'success');
+    })
+    .catch((err) => {
+        console.error('Camera error:', err);
+        if (err.name === 'NotAllowedError') {
+            showToast('❌ Camera permission denied. Please allow camera access.', 'info');
+        } else if (err.name === 'NotFoundError') {
+            showToast('❌ No camera found on this device.', 'info');
+        } else {
+            showToast('❌ Camera access failed. Please try again.', 'info');
+        }
+    });
+}
+
+// 🔥 CREATE CAMERA MODAL
+function createCameraModal(stream) {
+    // Remove existing camera modal
+    const existingModal = document.querySelector('.camera-modal');
+    if (existingModal) existingModal.remove();
+
+    // Create modal
+    const modal = document.createElement('div');
+    modal.className = 'camera-modal';
+    modal.innerHTML = `
+        <div class="camera-container">
+            <div class="camera-header">
+                <span>📷 Visual Search</span>
+                <i class="fa fa-times close-camera" onclick="closeCamera()"></i>
+            </div>
+            <video id="cameraVideo" autoplay playsinline></video>
+            <div class="camera-controls">
+                <button class="capture-btn" onclick="capturePhoto()">
+                    <i class="fa fa-camera"></i> Capture
+                </button>
+                <button class="switch-camera-btn" onclick="switchCamera()">
+                    🔄 Switch
+                </button>
+            </div>
+            <canvas id="cameraCanvas" style="display: none;"></canvas>
+        </div>
+    `;
+
+    // Add styles
+    Object.assign(modal.style, {
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        background: 'rgba(0,0,0,0.9)',
+        zIndex: '10000',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px'
+    });
+
+    document.body.appendChild(modal);
+
+    // Set video stream
+    const video = document.getElementById('cameraVideo');
+    video.srcObject = stream;
+
+    // Store stream globally
+    window.currentStream = stream;
+    window.currentVideo = video;
+}
+
+// 🔥 CAPTURE PHOTO
+function capturePhoto() {
+    const video = window.currentVideo;
+    const canvas = document.getElementById('cameraCanvas');
+    const modal = document.querySelector('.camera-modal');
+    
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    
+    // Get captured image as base64
+    const capturedImage = canvas.toDataURL('image/jpeg', 0.8);
+    
+    // Close camera
+    closeCamera();
+    
+    // Simulate image search (you can integrate with real AI API here)
+    showToast('🔍 Searching products by image...', 'info');
+    
+    setTimeout(() => {
+        showToast('✅ Found similar products! Check results below 👇', 'success');
+        // Here you can trigger search or show results
+        performImageSearch(capturedImage);
+    }, 1500);
+}
+
+// 🔥 CLOSE CAMERA
+function closeCamera() {
+    const modal = document.querySelector('.camera-modal');
+    if (modal) modal.remove();
+    
+    // Stop camera stream
+    if (window.currentStream) {
+        window.currentStream.getTracks().forEach(track => track.stop());
+        window.currentStream = null;
+    }
+}
+
+// 🔥 SWITCH CAMERA (Front/Back)
+let currentFacingMode = 'environment';
+function switchCamera() {
+    if (!window.currentStream) return;
+    
+    currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+    
+    const videoConstraints = {
+        video: {
+            facingMode: currentFacingMode,
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+        }
+    };
+    
+    navigator.mediaDevices.getUserMedia(videoConstraints)
+        .then(stream => {
+            window.currentVideo.srcObject = stream;
+            window.currentStream = stream;
+            showToast(`Switched to ${currentFacingMode === 'environment' ? 'back' : 'front'} camera 📷`, 'success');
+        })
+        .catch(err => {
+            showToast('Switch failed, using current camera', 'info');
+        });
+}
+
+// 🔥 SIMULATE IMAGE SEARCH
+function performImageSearch(imageData) {
+    // Here you can integrate with real image recognition API like Google Vision, Clarifai, etc.
+    console.log('Captured image:', imageData);
+    
+    // Simulate search results
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.value = 'Similar dresses found';
+        searchProducts();
+    }
+}
+</script>
+</body>
+</html>

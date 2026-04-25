@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Bank Details - Myntra Style</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.bank-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(25px);
+    border-radius: 30px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 
+        0 25px 45px rgba(0,0,0,0.1),
+        0 0 0 1px rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.bank-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #9d36b7, #a855f7, #c084fc, #9d36b7);
+    border-radius: 30px 30px 0 0;
+}
+
+.header-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.lock-icon {
+    font-size: 4rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.header-section h2 {
+    color: #1f2937;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 20px 25px;
+    border: 2px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    background: #fafbfc;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #9d36b7;
+    background: white;
+    box-shadow: 0 10px 30px rgba(157, 54, 183, 0.15);
+    transform: translateY(-3px);
+}
+
+.form-group input.valid {
+    border-color: #10b981;
+}
+
+.form-group input.error {
+    border-color: #ef4444;
+}
+
+.floating-label {
+    position: absolute;
+    left: 25px;
+    top: 22px;
+    color: #9ca3af;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    background: transparent;
+}
+
+.form-group input:focus ~ .floating-label,
+.form-group input:not(:placeholder-shown) ~ .floating-label {
+    top: -12px;
+    left: 20px;
+    font-size: 0.9rem;
+    color: #9d36b7;
+    background: white;
+    padding: 0 10px;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, #9d36b7 0%, #a855f7 50%, #c084fc 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(157, 54, 183, 0.4);
+}
+
+.primary-btn:active {
+    transform: translateY(-2px);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.secondary-btn {
+    flex: 1;
+    padding: 15px;
+    background: linear-gradient(135deg, #6b7280, #9ca3af);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(107, 114, 128, 0.3);
+}
+
+.status-message {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: 600;
+    display: none;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.success-msg {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    border: 2px solid #86efac;
+}
+
+.error-msg {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+    border: 2px solid #fca5a5;
+}
+
+.info-msg {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1e40af;
+    border: 2px solid #93c5fd;
+}
+
+@media (max-width: 480px) {
+    .bank-container { padding: 40px 25px; margin: 10px; }
+    .action-buttons { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="bank-container">
+    <div class="header-section">
+        <div class="lock-icon">🔒</div>
+        <h2>Secure Bank Setup</h2>
+        <p class="subtitle">Add your bank details for faster checkout</p>
+    </div>
+
+    <div class="form-group">
+        <input type="text" id="name" placeholder=" " required>
+        <label class="floating-label" for="name">Full Name</label>
+    </div>
+
+    <div class="form-group">
+        <input type="text" id="account" placeholder=" " required pattern="[0-9]{9,18}">
+        <label class="floating-label" for="account">Account Number</label>
+    </div>
+
+    <div class="form-group">
+        <input type="text" id="ifsc" placeholder=" " required pattern="[A-Z]{4}0[A-Z0-9]{6}">
+        <label class="floating-label" for="ifsc">IFSC Code</label>
+    </div>
+
+    <button class="primary-btn" onclick="saveBankDetails()">
+        💳 Save Securely
+    </button>
+
+    <div class="action-buttons" id="actionBtns" style="display: none;">
+        <button class="secondary-btn" onclick="verifyDetails()">
+            🔍 Verify
+        </button>
+        <button class="secondary-btn" onclick="clearDetails()">
+            🗑️ Clear
+        </button>
+    </div>
+
+    <div id="statusMsg" class="status-message"></div>
+</div>
+
+<script>
+function saveBankDetails() {
+    const name = document.getElementById('name').value.trim();
+    const account = document.getElementById('account').value.trim();
+    const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
+
+    // Advanced validation
+    if (!name || name.length < 2) {
+        showStatus('Please enter a valid name (minimum 2 characters)', 'error');
+        return;
+    }
+
+    if (!/^[0-9]{9,18}$/.test(account)) {
+        showStatus('Account number should be 9-18 digits only', 'error');
+        return;
+    }
+
+    if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) {
+        showStatus('Invalid IFSC format. Example: SBIN0001234', 'error');
+        return;
+    }
+
+    const bankData = {
+        name,
+        account: account.replace(/(.{6}).*/, '$1****$2'), // Mask account
+        fullAccount: account,
+        ifsc,
+        timestamp: new Date().toLocaleString()
+    };
+
+    localStorage.setItem('bankDetails', JSON.stringify(bankData));
+    showStatus('✅ Bank details saved securely!', 'success');
+    document.getElementById('actionBtns').style.display = 'flex';
+    
+    // Reset form
+    document.getElementById('bankForm').reset();
+}
+
+function verifyDetails() {
+    const data = localStorage.getItem('bankDetails');
+    if (data) {
+        const details = JSON.parse(data);
+        showStatus(
+            `✅ Verified!\n\n👤 ${details.name}\n🏦 ${details.account}\n🔑 ${details.ifsc}\n📅 ${details.timestamp}`,
+            'info'
+        );
+    } else {
+        showStatus('No bank details found. Please save first.', 'error');
+    }
+}
+
+function clearDetails() {
+    if (confirm('Are you sure you want to clear saved bank details?')) {
+        localStorage.removeItem('bankDetails');
+        document.getElementById('actionBtns').style.display = 'none';
+        showStatus('🗑️ Bank details cleared successfully!', 'info');
+    }
+}
+
+function showStatus(message, type) {
+    const status = document.getElementById('statusMsg');
+    status.textContent = message;
+    status.className = `status-message ${type}-msg`;
+    status.style.display = 'block';
+    
+    setTimeout(() => {
+        status.style.display = 'none';
+    }, 5000);
+}
+
+// Check if details exist on load
+window.addEventListener('load', () => {
+    if (localStorage.getItem('bankDetails')) {
+        document.getElementById('actionBtns').style.display = 'flex';
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support | ClothFusion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(2px 2px at 80px 80px, rgba(255,182,193,0.4), transparent),
+                radial-gradient(1px 1px at 120px 40px, rgba(255,255,255,0.3), transparent);
+            animation: floatHearts 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatHearts {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .page-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fff, #f8f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255,255,255,0.8)); }
+        }
+
+        .support-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Support Cards */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .support-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #9d36b7, #a855f7, #c084fc);
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(157,54,183,0.2);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .support-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #9d36b7, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(157,54,183,0.3));
+        }
+
+        .support-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .support-card p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #f8f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: #9d36b7;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(157,54,183,0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, #9d36b7, #a855f7);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(157,54,183,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(157,54,183,0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(45deg, #10b981, #34d399);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 20px 40px rgba(16,185,129,0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .page-title, .form-title {
+                font-size: 2rem;
+            }
+            .contact-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-headset"></i> Help & Support
+            </h1>
+            <p class="support-subtitle">
+                We're here to help you 24/7! 😊<br>
+                Our happy support team is ready to assist you.
+            </p>
+        </div>
+
+        <!-- Quick Support Options -->
+        <div class="support-grid">
+            <div class="support-card" onclick="scrollToForm()">
+                <div class="support-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Live Chat</h3>
+                <p>Chat with our support team instantly. Average response time: 30 seconds!</p>
+            </div>
+
+            <div class="support-card" onclick="callSupport()">
+                <div class="support-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Call Us</h3>
+                <p>Call our support line anytime. Available 24/7 for your convenience.</p>
+            </div>
+
+            <div class="support-card" onclick="emailSupport()">
+                <div class="support-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Support</h3>
+                <p>Send us an email and get detailed help from our experts.</p>
+            </div>
+
+            <div class="support-card" onclick="scrollToForm()">
+                <div class="support-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Submit Ticket</h3>
+                <p>Describe your issue in detail and we'll get back to you within 2 hours.</p>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-section">
+            <div class="form-header">
+                <h2 class="form-title">Submit Your Query</h2>
+                <p class="form-subtitle">We'll respond within 2 hours! 🚀</p>
+            </div>
+
+            <form id="supportForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Your Name</label>
+                    <input type="text" class="form-input" id="userName" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email (Optional)</label>
+                    <input type="email" class="form-input" id="userEmail" placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-exclamation-triangle"></i> Describe Your Issue</label>
+                    <textarea class="form-textarea" id="msg" placeholder="Tell us about your problem... We're here to help! 😊" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+
+            <div class="success-message" id="successMsg">
+                <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <h3>Thank You! 🎉</h3>
+                <p>Your support request has been submitted successfully. Our team will contact you within 2 hours.</p>
+                <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 15px;">
+                    <i class="fas fa-clock"></i> Ticket ID: #<span id="ticketId"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load user data
+        window.onload = function() {
+            const settings = JSON.parse(localStorage.getItem("settings"));
+            if (settings && settings.username) {
+                document.getElementById("userName").value = settings.username;
+            }
+        }
+
+        // Quick actions
+        function scrollToForm() {
+            document.querySelector('.contact-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function callSupport() {
+            const phone = 'tel:+91-9876543210';
+            window.open(phone, '_blank');
+            showNotification('Calling support team...', 'info');
+        }
+
+        function emailSupport() {
+            const email = 'mailto:support@clothfusion.com?subject=Support Request';
+            window.open(email, '_blank');
+            showNotification('Opening email...', 'info');
+        }
+
+        // Form submission
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const message = document.getElementById('msg').value;
+
+            if (message.trim()) {
+                // Generate ticket ID
+                const ticketId = 'CF' + Date.now().toString().slice(-6);
+                
+                // Save to localStorage
+                let supportTickets = JSON.parse(localStorage.getItem('supportTickets')) || [];
+                supportTickets.push({
+                    id: ticketId,
+                    name: name,
+                    email: email,
+                    message: message,
+                    date: new Date().toLocaleString(),
+                    status: 'Open'
+                });
+                localStorage.setItem('supportTickets', JSON.stringify(supportTickets));
+
+                // Show success
+                document.getElementById('successMsg').classList.add('show');
+                document.getElementById('ticketId').textContent = ticketId;
+                document.getElementById('supportForm').reset();
+
+                showNotification('Support ticket created successfully! 🎫', 'success');
+            }
+        });
+
+        // Notification toast
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                ${message}
+            `;
+            
+            // Add styles
+            Object.assign(notification.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '15px 25px',
+                background: type === 'success' ? 'linear-gradient(45deg, #10b981, #34d399)' : 'linear-gradient(45deg, #3b82f6, #60a5fa)',
+                color: 'white',
+                borderRadius: '12px',
+                fontWeight: '600',
+                boxShadow: '0 10px 30px rgba(0,0,0,0.2)',
+                zIndex: '10000',
+                transform: 'translateX(400px)',
+                transition: 'all 0.4s ease',
+                fontFamily: 'Poppins, sans-serif'
+            });
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => document.body.removeChild(notification), 400);
+            }, 4000);
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.clear();
+            alert("Logged out successfully!");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

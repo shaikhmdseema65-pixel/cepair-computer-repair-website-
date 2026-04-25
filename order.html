@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylish Order UI</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff3f6c, #9d35b7, #ff9a3c);
+    color: #333;
+}
+
+/* Header */
+.header {
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Container */
+.container {
+    padding: 15px;
+}
+
+/* Card */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from {transform: translateY(30px); opacity:0;}
+    to {transform: translateY(0); opacity:1;}
+}
+
+/* Product */
+.product {
+    display: flex;
+    align-items: center;
+}
+
+.product img {
+    width: 80px;
+    border-radius: 10px;
+    margin-right: 10px;
+}
+
+/* Order Code */
+.order-id {
+    font-weight: bold;
+    color: #ff3f6c;
+}
+
+/* Timeline */
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    position: relative;
+}
+
+.line {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, #ff3f6c, #9d35b7);
+    transition: 0.5s;
+}
+
+.step {
+    text-align: center;
+    flex: 1;
+}
+
+.circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ddd;
+    margin: auto;
+    z-index: 2;
+    position: relative;
+}
+
+.step.active .circle {
+    background: #ff3f6c;
+    box-shadow: 0 0 10px #ff3f6c;
+}
+
+/* Stars */
+.stars span {
+    font-size: 26px;
+    cursor: pointer;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.stars span.active {
+    color: gold;
+    transform: scale(1.2);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    margin-top: 10px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+
+.ship {
+    background: linear-gradient(45deg, #ff9a3c, #ff3f6c);
+}
+
+.deliver {
+    background: linear-gradient(45deg, #9d35b7, #6a11cb);
+}
+
+.cancel {
+    background: linear-gradient(45deg, #ff1744, #d50000);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <span>← ORDER DETAILS</span>
+    <span>HELP ☎</span>
+</div>
+
+<div class="container">
+
+<!-- Product -->
+<div class="card">
+    <div class="product">
+        <img src="https://via.placeholder.com/80">
+        <div>
+            <div class="order-id">Order #<span id="orderCode"></span></div>
+            <div>NAGMA Premium Set</div>
+            <div>₹473 • Cash</div>
+        </div>
+    </div>
+</div>
+
+<!-- Timeline -->
+<div class="card">
+    <div class="timeline">
+        <div class="line" id="progressLine"></div>
+
+        <div class="step active"><div class="circle"></div><small>Placed</small></div>
+        <div class="step"><div class="circle"></div><small>Shipped</small></div>
+        <div class="step"><div class="circle"></div><small>Delivered</small></div>
+    </div>
+</div>
+
+<!-- Rating -->
+<div class="card">
+    <b>Rate Product</b>
+    <div class="stars" id="stars">
+        <span onclick="rate(1)">★</span>
+        <span onclick="rate(2)">★</span>
+        <span onclick="rate(3)">★</span>
+        <span onclick="rate(4)">★</span>
+        <span onclick="rate(5)">★</span>
+    </div>
+    <div id="ratingText"></div>
+</div>
+
+<!-- Buttons -->
+<div class="card">
+    <button class="btn ship" onclick="nextStep(1)">Ship Order</button>
+    <button class="btn deliver" onclick="nextStep(2)">Deliver Order</button>
+    <button class="btn cancel" onclick="cancel()">Cancel Order</button>
+</div>
+
+</div>
+
+<script>
+// Order Code
+document.getElementById("orderCode").innerText =
+    Math.floor(1000000000000000 + Math.random() * 9000000000000000);
+
+// Timeline
+let currentStep = 0;
+
+function nextStep(step) {
+    let steps = document.querySelectorAll(".step");
+    let line = document.getElementById("progressLine");
+
+    if (step <= currentStep) return;
+
+    steps[step].classList.add("active");
+
+    if (step === 1) line.style.width = "50%";
+    if (step === 2) line.style.width = "100%";
+
+    currentStep = step;
+}
+
+// Cancel
+function cancel() {
+    alert("Order Cancelled ❌");
+}
+
+// Rating
+function rate(n) {
+    let stars = document.querySelectorAll("#stars span");
+    stars.forEach((s, i) => {
+        s.classList.toggle("active", i < n);
+    });
+
+    let text = ["Very Bad","Bad","Ok","Good","Excellent"];
+    document.getElementById("ratingText").innerText = text[n-1];
+}
+</script>
+
+</body>
+</html>

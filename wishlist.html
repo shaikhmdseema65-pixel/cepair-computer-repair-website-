@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - ClothFusion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --brand-plum: #9d36b7;
+            --brand-purple: #a855f7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); min-height: 100vh; padding: 20px; }
+
+        .wishlist-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .wishlist-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .wishlist-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--brand-plum), var(--brand-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .wishlist-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .wishlist-stats {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #f1f5f9;
+        }
+
+        .stats-grid {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--brand-plum);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+        }
+
+        .empty-icon {
+            font-size: 4.5rem;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .empty-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .wishlist-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .wishlist-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            border-color: rgba(157, 54, 183, 0.2);
+        }
+
+        .wishlist-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .wishlist-content {
+            padding: 25px;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .item-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--brand-plum);
+            margin-bottom: 20px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, var(--brand-plum), var(--brand-purple));
+            color: white;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(157, 54, 183, 0.4);
+        }
+
+        .remove-btn {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+        }
+
+        .remove-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stats-grid {
+                gap: 30px;
+                flex-wrap: wrap;
+            }
+            
+            .wishlist-stats {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wishlist-container">
+        <div class="wishlist-header">
+            <h1 class="wishlist-title">
+                <i class="fas fa-heart"></i> My Wishlist
+            </h1>
+            <p class="wishlist-subtitle">Your saved items are here</p>
+        </div>
+
+        <div class="wishlist-stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalItems">0</span>
+                    <span class="stat-label">Total Items</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalValue">₹0</span>
+                    <span class="stat-label">Total Value</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="wishlistItems"></div>
+    </div>
+
+    <script>
+        // Sample wishlist products with Myntra-style images
+        const wishlistProducts = [
+            {
+                id: 1,
+                name: "Designer Kurti Set",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1574257924827-32e7e2e199a3?w=400&h=300&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Elegant Saree",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1613224519848-8e319d9f5567?w=400&h=300&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Western Dress",
+                price: 699,
+                image: "https://images.unsplash.com/photo-1487222474749-6d22f09e2def?w=400&h=300&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Casual Top",
+                price: 299,
+                image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&h=300&fit=crop"
+            },
+            {
+                id: 5,
+                name: "iPhone 15 Pro",
+                price: 89999,
+                image: "https://images.unsplash.com/photo-1690481429638-e7c3b0e5a8f1?w=400&h=300&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Basmati Rice 5kg",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1588064654174-47b702d6bc4a?w=400&h=300&fit=crop"
+            },
+            {
+                id: 7,
+                name: "Black Stilettos",
+                price: 2499,
+                image: "https://images.unsplash.com/photo-1541781774459-bb2af7cbedf5?w=400&h=300&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Nike Air Max 270",
+                price: 12999,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop"
+            },
+            {
+                id: 9,
+                name: "MacBook Air M2",
+                price: 109900,
+                image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=300&fit=crop"
+            },
+            {
+                id: 10,
+                name: "Party Lehenga",
+                price: 1499,
+                image: "https://images.unsplash.com/photo-1608251947181-6148e1f8e72c?w=400&h=300&fit=crop"
+            },
+            {
+                id: 11,
+                name: "AirPods Pro 2",
+                price: 22900,
+                image: "https://images.unsplash.com/photo-1610945262588-8f5f7f8e6c5f?w=400&h=300&fit=crop"
+            },
+            {
+                id: 12,
+                name: "Winter Hoodie",
+                price: 799,
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=300&fit=crop"
+            }
+        ];
+
+        let wishlist = JSON.parse(localStorage.getItem("wishlistItems")) || [];
+
+        function updateStats() {
+            const totalItems = wishlist.length;
+            const totalValue = wishlist.reduce((sum, item) => sum + item.price, 0);
+            
+            document.getElementById("totalItems").textContent = totalItems;
+            document.getElementById("totalValue").textContent = `₹${totalValue.toLocaleString()}`;
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById("wishlistItems");
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-heart-broken"></i>
+                        </div>
+                        <div class="empty-title">Your wishlist is empty</div>
+                        <p style="font-size: 1rem; margin-top: 10px; color: #94a3b8;">
+                            Start adding items from the home page!
+                        </p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = wishlist.map(item => `
+                    <div class="wishlist-item">
+                        <img src="${item.image}" alt="${item.name}" class="wishlist-image">
+                        <div class="wishlist-content">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">₹${item.price.toLocaleString()}</div>
+                            <div class="item-actions">
+                                <button class="action-btn buy-btn" onclick="buyNow('${item.name}', ${item.price})">
+                                    <i class="fas fa-shopping-cart"></i> Buy Now
+                                </button>
+                                <button class="action-btn remove-btn" onclick="removeFromWishlist('${item.id}')">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            updateStats();
+        }
+
+        function buyNow(name, price) {
+            let orders = JSON.parse(localStorage.getItem("orders")) || [];
+            
+            orders.push({
+                product: name,
+                price: price,
+                status: "Ordered",
+                date: new Date().toLocaleString()
+            });
+            
+            localStorage.setItem("orders", JSON.stringify(orders));
+            alert(`✅ ${name} ordered successfully!\n💰 ₹${price.toLocaleString()}`);
+        }
+
+        function removeFromWishlist(id) {
+            wishlist = wishlist.filter(item => item.id != id);
+            localStorage.setItem("wishlistItems", JSON.stringify(wishlist));
+            renderWishlist();
+        }
+
+        // Initialize with sample data or load from localStorage
+        function initializeWishlist() {
+            // If no wishlist items, add sample data
+            if (wishlist.length === 0) {
+                wishlist = wishlistProducts.slice(0, 6); // Add first 6 items
+                localStorage.setItem("wishlistItems", JSON.stringify(wishlist));
+            }
+            renderWishlist();
+        }
+
+        // Load on page ready
+        window.addEventListener('load', initializeWishlist);
+    </script>
+</body>
+</html>
